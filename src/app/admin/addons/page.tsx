@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import AdminShell from "@/components/AdminShell";
+import CatalogPagination from "@/components/CatalogPagination";
 import ConfirmDialog from "@/components/admin/ConfirmDialog";
 import MenuImageField from "@/components/admin/MenuImageField";
 import {
@@ -20,9 +21,11 @@ import {
   type AlcoholKind,
   type ProductDetails,
 } from "@/data/menu";
+import { usePagedItems } from "@/hooks/usePagedItems";
 import { api, resolveMediaUrl } from "@/lib/api";
+import { ADMIN_PAGE_SIZE } from "@/lib/pagination";
 
-type SectionId = "fruit" | "alcohol" | "drink";
+type SectionId = "fruit" | "alcohol" | "drink" | "flower";
 
 type Item = {
   id: string;
@@ -79,6 +82,15 @@ const SECTIONS: {
     pageLabel: "Open drinks page",
     addLabel: "Add a drink",
     empty: "No soft drinks yet.",
+  },
+  {
+    id: "flower",
+    title: "Flowers",
+    copy: "Bouquets customers can buy with their order from 10,000 to 70,000 RWF.",
+    page: "/flowers",
+    pageLabel: "Open flowers",
+    addLabel: "Add flowers",
+    empty: "No flowers yet. Add the bouquet you sell.",
   },
 ];
 
@@ -138,8 +150,12 @@ export default function AdminAddonsPage() {
       fruit: items.filter((item) => item.category === "fruit"),
       alcohol: items.filter((item) => item.category === "alcohol"),
       drink: items.filter((item) => item.category === "drink"),
+      flower: items.filter((item) => item.category === "flower"),
     };
   }, [items]);
+
+  const currentRows = grouped[view];
+  const paged = usePagedItems(currentRows, ADMIN_PAGE_SIZE, view);
 
   const openCreate = (next: SectionId) => {
     setView(next);
@@ -147,7 +163,14 @@ export default function AdminAddonsPage() {
     setEditingId(null);
     setForm({
       ...EMPTY_FORM,
-      price: next === "fruit" ? "4500" : next === "alcohol" ? "8000" : "1500",
+      price:
+        next === "fruit"
+          ? "4500"
+          : next === "alcohol"
+            ? "8000"
+            : next === "flower"
+              ? "30000"
+              : "1500",
       alcoholKind: "wine",
     });
     setOk("");
@@ -158,9 +181,13 @@ export default function AdminAddonsPage() {
   };
 
   const openEdit = (item: Item) => {
-    const next = (item.category === "alcohol" || item.category === "drink"
-      ? item.category
-      : "fruit") as SectionId;
+    const next = (
+      item.category === "alcohol" ||
+      item.category === "drink" ||
+      item.category === "flower"
+        ? item.category
+        : "fruit"
+    ) as SectionId;
     setView(next);
     setSection(next);
     setEditingId(item.id);
@@ -282,8 +309,8 @@ export default function AdminAddonsPage() {
     <AdminShell>
       <AdminPageHeader
         eyebrow="Checkout extras"
-        title="Fruit, wine & drinks"
-        subtitle="This is the place to control fruit parts, wine, champagne, other alcohol, and soft drinks. What you publish here is what customers can add before they pay."
+        title="Fruit, wine, drinks & flowers"
+        subtitle="Control fruit parts, wine, soft drinks, and flowers. What you publish here is what customers can add before they pay. Bouquets run from 10,000 to 70,000 RWF."
         actions={
           <button
             type="button"
@@ -307,13 +334,19 @@ export default function AdminAddonsPage() {
       {ok && <AdminAlert tone="ok">{ok}</AdminAlert>}
 
       <div className="sticky top-[4.25rem] z-20 -mx-3 mb-4 border-b border-pam-border/70 bg-[#f3ebe3]/95 px-3 py-2 backdrop-blur sm:-mx-5 sm:px-5 lg:top-14">
-        <div className="grid grid-cols-3 gap-1.5">
+        <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
           {SECTIONS.map((block) => {
             const rows = grouped[block.id];
             const live = rows.filter((item) => item.active).length;
             const selected = view === block.id;
             const short =
-              block.id === "fruit" ? "Fruit" : block.id === "alcohol" ? "Wine" : "Drinks";
+              block.id === "fruit"
+                ? "Fruit"
+                : block.id === "alcohol"
+                  ? "Wine"
+                  : block.id === "flower"
+                    ? "Flowers"
+                    : "Drinks";
             return (
               <button
                 key={block.id}
@@ -375,7 +408,9 @@ export default function AdminAddonsPage() {
                     ? "Fresh fruit cup"
                     : section === "alcohol"
                       ? "House red — glass"
-                      : "Coca-Cola"
+                      : section === "flower"
+                        ? "Red rose bouquet"
+                        : "Coca-Cola"
                 }
               />
             </div>
@@ -498,8 +533,9 @@ export default function AdminAddonsPage() {
                 </div>
 
                 {rows.length ? (
+                  <>
                   <div className="grid gap-2 sm:grid-cols-2 sm:gap-3 xl:grid-cols-3">
-                    {rows.map((item) => (
+                    {paged.items.map((item) => (
                       <AdminCard
                         key={item.id}
                         className={`overflow-hidden ${item.active ? "" : "opacity-75"}`}
@@ -569,6 +605,15 @@ export default function AdminAddonsPage() {
                       </AdminCard>
                     ))}
                   </div>
+                  <CatalogPagination
+                    page={paged.page}
+                    pageCount={paged.pageCount}
+                    total={paged.total}
+                    start={paged.start}
+                    end={paged.end}
+                    onChange={paged.setPage}
+                  />
+                  </>
                 ) : (
                   <p className="rounded-2xl bg-white px-4 py-6 text-sm text-pam-muted ring-1 ring-pam-border">
                     {block.empty}

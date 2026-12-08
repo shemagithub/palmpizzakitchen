@@ -88,6 +88,7 @@ export const PIZZA_CATEGORY_SLUGS: MenuItem["category"][] = [
   "cheese",
   "veggie",
   "meat",
+  "special",
 ];
 
 export const COMBO_SLOT_PRESETS: {
@@ -100,6 +101,7 @@ export const COMBO_SLOT_PRESETS: {
   { id: "side", label: "Choose a side", categories: ["side"] },
   { id: "fruit", label: "Choose fruit parts", categories: ["fruit"] },
   { id: "alcohol", label: "Choose wine or alcohol", categories: ["alcohol"] },
+  { id: "flower", label: "Choose flowers", categories: ["flower"] },
   { id: "burger", label: "Choose a burger", categories: ["burger"] },
 ];
 
@@ -118,12 +120,14 @@ export type MenuItem = {
     | "cheese"
     | "veggie"
     | "meat"
+    | "special"
     | "side"
     | "combo"
     | "drink"
     | "burger"
     | "fruit"
-    | "alcohol";
+    | "alcohol"
+    | "flower";
   /** Editable product-page fields from admin / API */
   details?: Partial<ProductDetails>;
 };
@@ -160,6 +164,14 @@ export const CATEGORIES = [
     image:
       "https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=700&q=70",
     tone: "from-[#6b3a1f] via-[#3d2112] to-[#1a0e08]",
+  },
+  {
+    slug: "special",
+    title: "Special Pizzas",
+    href: "/pizzas?category=special",
+    image:
+      "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=70",
+    tone: "from-[#7a1f3d] via-[#4a1024] to-[#1c0810]",
   },
 ] as const;
 
@@ -629,6 +641,229 @@ export const ALCOHOL: MenuItem[] = [
   },
 ];
 
+export const FLOWERS: MenuItem[] = [
+  {
+    id: "red-rose-bouquet",
+    name: "Red Rose Bouquet",
+    description:
+      "A round bouquet of red roses and baby's breath, wrapped in red paper with a butterfly.",
+    price: 30000,
+    image: "/rose-bouquet.jpg",
+    rating: 4.9,
+    reviews: 0,
+    category: "flower",
+  },
+  {
+    id: "pink-yellow-rose-bouquet",
+    name: "Pink and Yellow Rose Bouquet",
+    description:
+      "A large bouquet of pink roses and yellow roses, set on palm leaves.",
+    price: 20000,
+    image: "/pink-yellow-roses.png",
+    rating: 4.9,
+    reviews: 0,
+    category: "flower",
+  },
+  {
+    id: "red-pink-rose-bouquet",
+    name: "Red and Pink Rose Bouquet",
+    description:
+      "A large round bouquet of red and pink roses with baby's breath, wrapped in white paper.",
+    price: 40000,
+    image: "/red-pink-roses.jpg",
+    rating: 4.9,
+    reviews: 0,
+    category: "flower",
+  },
+  {
+    id: "mixed-rose-bouquet",
+    name: "Mixed Rose Bouquet",
+    description:
+      "Red, pink, and peach roses with baby's breath and eucalyptus, wrapped in white paper.",
+    price: 12000,
+    image: "/mixed-roses.png",
+    rating: 4.9,
+    reviews: 0,
+    category: "flower",
+  },
+  {
+    id: "pink-red-rose-bouquet",
+    name: "Pink and Red Rose Bouquet",
+    description:
+      "A round bouquet of pink and red roses with baby's breath, wrapped in pink paper.",
+    price: 30000,
+    image: "/pink-red-roses.jpg",
+    rating: 4.9,
+    reviews: 0,
+    category: "flower",
+  },
+  {
+    id: "red-white-rose-bouquet",
+    name: "Red and White Rose Bouquet",
+    description:
+      "A round bouquet of red and white roses with baby's breath, wrapped in white paper.",
+    price: 30000,
+    image: "/red-white-roses.jpg",
+    rating: 4.9,
+    reviews: 0,
+    category: "flower",
+  },
+  {
+    id: "yellow-white-bouquet",
+    name: "Yellow and White Bouquet",
+    description:
+      "Yellow roses and white chrysanthemums with baby's breath and eucalyptus, wrapped in white paper.",
+    price: 50000,
+    image: "/yellow-white-bouquet.jpg",
+    rating: 4.9,
+    reviews: 0,
+    category: "flower",
+  },
+  {
+    id: "large-red-rose-bouquet",
+    name: "Large Red Rose Bouquet",
+    description:
+      "A large bouquet of red roses and baby's breath, wrapped in white paper with a black ribbon.",
+    price: 30000,
+    image: "/large-red-roses.jpg",
+    rating: 4.9,
+    reviews: 0,
+    category: "flower",
+  },
+  {
+    id: "birthday-rose-gift-set",
+    name: "Birthday Rose Gift Set",
+    description:
+      "A red rose bouquet with butterflies, a non-alcoholic pink sparkling drink, and a small celebration cake.",
+    price: 25000,
+    image: "/birthday-rose-gift.jpg",
+    rating: 4.9,
+    reviews: 0,
+    category: "flower",
+  },
+  {
+    id: "white-rose-bouquet",
+    name: "White Rose Bouquet",
+    description:
+      "A round bouquet of white roses and baby's breath with two butterflies, wrapped in white paper.",
+    price: 10000,
+    image: "/white-roses.jpg",
+    rating: 4.9,
+    reviews: 0,
+    category: "flower",
+  },
+  {
+    id: "red-rose-heart-bouquet",
+    name: "Red Rose Heart Bouquet",
+    description:
+      "A heart-shaped bouquet of red roses and baby's breath with butterflies, wrapped in white paper.",
+    price: 30000,
+    image: "/red-rose-heart.jpg",
+    rating: 4.9,
+    reviews: 0,
+    category: "flower",
+  },
+  {
+    id: "rose-chrysanthemum-bouquet",
+    name: "Rose and Chrysanthemum Bouquet",
+    description:
+      "Pink and red roses with yellow and white chrysanthemums, wrapped in pink paper with a ribbon and greeting card.",
+    price: 30000,
+    image: "/rose-chrysanthemum.jpg",
+    rating: 4.9,
+    reviews: 0,
+    category: "flower",
+  },
+  {
+    id: "round-red-rose-bouquet",
+    name: "Round Red Rose Bouquet",
+    description:
+      "A round bouquet of red roses and baby's breath, wrapped in pink paper.",
+    price: 30000,
+    image: "/round-red-roses.jpg",
+    rating: 4.9,
+    reviews: 0,
+    category: "flower",
+  },
+  {
+    id: "yellow-rose-bouquet",
+    name: "Yellow Rose Bouquet",
+    description:
+      "A hand-tied bouquet of yellow roses with eucalyptus and baby's breath.",
+    price: 30000,
+    image: "/yellow-roses.jpg",
+    rating: 4.9,
+    reviews: 0,
+    category: "flower",
+  },
+  {
+    id: "white-eucalyptus-bouquet",
+    name: "White Rose and Eucalyptus Bouquet",
+    description:
+      "A hand-tied bouquet of white roses with eucalyptus and baby's breath.",
+    price: 30000,
+    image: "/white-eucalyptus.jpg",
+    rating: 4.9,
+    reviews: 0,
+    category: "flower",
+  },
+  {
+    id: "baby-girl-rose-bouquet",
+    name: "Baby Girl Rose Bouquet",
+    description:
+      "Pink roses and baby's breath with pink balloons and a clear welcome balloon, set in a white box.",
+    price: 20000,
+    image: "/baby-girl-roses.jpg",
+    rating: 4.9,
+    reviews: 0,
+    category: "flower",
+  },
+  {
+    id: "baby-boy-rose-bouquet",
+    name: "Baby Boy Rose Bouquet",
+    description:
+      "White roses and blue baby's breath with blue balloons and a clear welcome balloon, set in a white box.",
+    price: 20000,
+    image: "/baby-boy-roses.jpg",
+    rating: 4.9,
+    reviews: 0,
+    category: "flower",
+  },
+  {
+    id: "white-rose-bouquet-a",
+    name: "Bouquet A",
+    description:
+      "A hand-tied bouquet of white roses and baby's breath.",
+    price: 30000,
+    image: "/white-rose-bouquet-a.jpg",
+    rating: 4.9,
+    reviews: 0,
+    category: "flower",
+  },
+  {
+    id: "red-rose-bud-bouquet",
+    name: "Red Rose Bud Bouquet",
+    description:
+      "Red rose buds with baby's breath and pearl pins, wrapped in black paper with a red ribbon.",
+    price: 20000,
+    image: "/red-rose-buds.jpg",
+    rating: 4.9,
+    reviews: 0,
+    category: "flower",
+  },
+  {
+    id: "grand-red-rose-bouquet",
+    name: "Grand Red Rose Bouquet",
+    description:
+      "A large round bouquet of red roses and baby's breath with a gold butterfly, wrapped in white paper.",
+    price: 70000,
+    image: "/grand-red-roses.jpg",
+    rating: 4.9,
+    reviews: 0,
+    category: "flower",
+  },
+];
+
 export const MENU_ADMIN_CATEGORIES: {
   id: MenuItem["category"];
   label: string;
@@ -637,11 +872,13 @@ export const MENU_ADMIN_CATEGORIES: {
   { id: "cheese", label: "Cheese pizza" },
   { id: "veggie", label: "Veggie pizza" },
   { id: "meat", label: "Meat pizza" },
+  { id: "special", label: "Special pizza" },
   { id: "burger", label: "Burger" },
   { id: "side", label: "Side" },
   { id: "fruit", label: "Fruit parts" },
   { id: "drink", label: "Soft drink" },
   { id: "alcohol", label: "Wine & alcohol" },
+  { id: "flower", label: "Flowers" },
   { id: "combo", label: "Combo" },
 ];
 
@@ -738,10 +975,12 @@ export function normalizeComboSlots(
     "cheese",
     "veggie",
     "meat",
+    "special",
     "side",
     "drink",
     "fruit",
     "alcohol",
+    "flower",
     "burger",
   ]);
   const slots: ComboSlot[] = [];
@@ -823,7 +1062,7 @@ export function comboChoicesKey(choices: ComboChoice[] | undefined) {
 }
 
 export function getAllMenuItems(): MenuItem[] {
-  return [...PIZZAS, ...COMBOS, ...SIDES, ...DRINKS, ...BURGERS, ...FRUIT, ...ALCOHOL];
+  return [...PIZZAS, ...COMBOS, ...SIDES, ...DRINKS, ...BURGERS, ...FRUIT, ...ALCOHOL, ...FLOWERS];
 }
 
 export function getMenuItem(id: string): MenuItem | undefined {
@@ -865,6 +1104,12 @@ const GALLERY_POOLS: Record<MenuItem["category"], string[]> = {
     "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1000&q=70",
     "https://images.unsplash.com/photo-1594007654729-407eedc4be65?auto=format&fit=crop&w=1000&q=70",
   ],
+  special: [
+    "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1000&q=70",
+    "https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=1000&q=70",
+    "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1000&q=70",
+    "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=1000&q=70",
+  ],
   combo: [
     "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1000&q=70",
     "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1000&q=70",
@@ -905,6 +1150,28 @@ const GALLERY_POOLS: Record<MenuItem["category"], string[]> = {
     "https://images.unsplash.com/photo-1551538827-9c037cb4f32a?auto=format&fit=crop&w=1000&q=70",
     "https://images.unsplash.com/photo-1608270586620-248524c67de9?auto=format&fit=crop&w=1000&q=70",
     "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1000&q=70",
+  ],
+  flower: [
+    "/rose-bouquet.jpg",
+    "/pink-yellow-roses.png",
+    "/red-pink-roses.jpg",
+    "/mixed-roses.png",
+    "/pink-red-roses.jpg",
+    "/red-white-roses.jpg",
+    "/yellow-white-bouquet.jpg",
+    "/large-red-roses.jpg",
+    "/birthday-rose-gift.jpg",
+    "/white-roses.jpg",
+    "/red-rose-heart.jpg",
+    "/rose-chrysanthemum.jpg",
+    "/round-red-roses.jpg",
+    "/yellow-roses.jpg",
+    "/white-eucalyptus.jpg",
+    "/baby-girl-roses.jpg",
+    "/baby-boy-roses.jpg",
+    "/white-rose-bouquet-a.jpg",
+    "/red-rose-buds.jpg",
+    "/grand-red-roses.jpg",
   ],
 };
 
@@ -1042,6 +1309,18 @@ function defaultsFor(item: MenuItem): ProductDetails {
     };
   }
 
+  if (item.category === "flower") {
+    return {
+      ingredients: [item.name],
+      prepTime: "Wrapped to order",
+      calories: "",
+      serves: "1 bouquet",
+      allergens: [],
+      highlights: ["Fresh flowers", "Wrapped", "Delivered with your order"],
+      longDescription: `${item.description} Order flowers from Palm Pizza Kitchen and we deliver them with your food.`,
+    };
+  }
+
   if (item.category === "alcohol") {
     const kind = alcoholKindLabel(item.details?.alcoholKind);
     return {
@@ -1110,12 +1389,14 @@ export function categoryLabel(category: MenuItem["category"]) {
     cheese: "Cheese Pizza",
     veggie: "Veggie Pizza",
     meat: "Meat Pizza",
+    special: "Special Pizza",
     side: "Side",
     combo: "Combo Deal",
     drink: "Drink",
     burger: "Burger",
     fruit: "Fruit parts",
     alcohol: "Wine & alcohol",
+    flower: "Flowers",
   };
   return labels[category];
 }
@@ -1132,6 +1413,8 @@ export function categoryPage(category: MenuItem["category"]) {
       return { label: "Fruit parts", path: "/fruit" };
     case "alcohol":
       return { label: "Wine & bar", path: "/bar" };
+    case "flower":
+      return { label: "Flowers", path: "/flowers" };
     case "burger":
       return { label: "Burgers", path: "/burgers" };
     default:

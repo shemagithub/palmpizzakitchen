@@ -21,7 +21,7 @@ import {
 } from "@/data/menu";
 import { addToCart } from "@/lib/cart";
 
-type GroupId = "fruit" | "alcohol" | "drink";
+type GroupId = "fruit" | "alcohol" | "drink" | "flower";
 
 const GROUPS: {
   id: GroupId;
@@ -47,6 +47,12 @@ const GROUPS: {
     copy: "Soda, juice, or water",
     empty: "No soft drinks on the menu right now.",
   },
+  {
+    id: "flower",
+    title: "Flowers",
+    copy: "Bouquets from 10,000 to 70,000 RWF",
+    empty: "No flowers on the menu right now.",
+  },
 ];
 
 type Props = {
@@ -60,7 +66,7 @@ export default function CheckoutAddOns({
   canContinue,
   onContinue,
 }: Props) {
-  const { fruit, alcohol, drinks, loading } = useMenu();
+  const { fruit, alcohol, drinks, flowers, loading } = useMenu();
   const [group, setGroup] = useState<GroupId | null>(null);
   const [kind, setKind] = useState<"all" | AlcoholKind>("all");
   const [sizes, setSizes] = useState<Record<string, ProductSizeId>>({});
@@ -76,10 +82,18 @@ export default function CheckoutAddOns({
       fruit: count(fruit),
       alcohol: count(alcohol),
       drink: count(drinks),
+      flower: count(flowers),
     };
-  }, [cartItemIds, fruit, alcohol, drinks]);
+  }, [cartItemIds, fruit, alcohol, drinks, flowers]);
 
-  const catalog = group === "fruit" ? fruit : group === "alcohol" ? alcohol : drinks;
+  const catalog =
+    group === "fruit"
+      ? fruit
+      : group === "alcohol"
+        ? alcohol
+        : group === "flower"
+          ? flowers
+          : drinks;
   const visible = useMemo(() => {
     if (group !== "alcohol" || kind === "all") return catalog;
     return catalog.filter(
@@ -122,11 +136,11 @@ export default function CheckoutAddOns({
         Want anything else?
       </h2>
       <p className="mt-1 text-sm text-pam-muted">
-        Add fruit parts, wine, or a drink before you pay. You can also skip this
-        and continue.
+        Add fruit, wine, a drink, or flowers before you pay. You can also skip
+        this and continue.
       </p>
 
-      <div className="mt-4 grid grid-cols-3 gap-2">
+      <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
         {GROUPS.map((option) => {
           const selected = group === option.id;
           const already = counts[option.id];
@@ -270,7 +284,13 @@ export default function CheckoutAddOns({
               {GROUPS.find((option) => option.id === group)?.empty}{" "}
               <Link
                 href={
-                  group === "fruit" ? "/fruit" : group === "alcohol" ? "/bar" : "/drinks"
+                  group === "fruit"
+                    ? "/fruit"
+                    : group === "alcohol"
+                      ? "/bar"
+                      : group === "flower"
+                        ? "/flowers"
+                        : "/drinks"
                 }
                 className="font-bold text-pam-ink underline"
               >
@@ -291,7 +311,7 @@ export default function CheckoutAddOns({
         disabled={!canContinue}
         className="mt-5 hidden w-full rounded-2xl bg-pam-red py-3.5 text-sm font-bold text-white disabled:opacity-50 md:block"
       >
-        {counts.fruit || counts.alcohol || counts.drink
+        {counts.fruit || counts.alcohol || counts.drink || counts.flower
           ? "Continue to details →"
           : "No thanks, continue to details →"}
       </button>

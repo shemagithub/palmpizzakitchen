@@ -431,7 +431,7 @@ export default function CartView() {
               <ArrowRightIcon className="h-4 w-4" />
             </Link>
             <p className="mt-2 text-center text-[11px] leading-relaxed text-pam-muted">
-              Checkout will ask if you want fruit parts, wine, or a drink.
+              Checkout will ask if you want fruit, wine, a drink, or flowers.
             </p>
           </>
         )}

@@ -14,6 +14,7 @@ const PALM_PICK_FAB_PATHS = [
   "/fruit",
   "/drinks",
   "/bar",
+  "/flowers",
   "/combos",
 ] as const;
 

@@ -827,6 +827,13 @@ export default function AdminOffersPage() {
                   <p className="mt-1 text-xs text-pam-muted">
                     Names come from your menu. Tick the categories included in
                     this deal.
+                    {form.offerType === "bogo" &&
+                    form.eligibleCategories.includes("special") &&
+                    form.eligibleCategories.some((c) =>
+                      ["classic", "cheese", "veggie", "meat"].includes(c),
+                    )
+                      ? " Pizza BOGO: customers pay for a Special pizza, then pick the free pizza from the other pizza categories you tick."
+                      : ""}
                   </p>
                   <div className="mt-3 grid gap-2 sm:grid-cols-2">
                     {ELIGIBLE_CATEGORY_OPTIONS.map((cat) => {

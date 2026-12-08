@@ -14,6 +14,7 @@ const MENU = [
   { href: "/fruit", label: "Fruit parts" },
   { href: "/drinks", label: "Drinks" },
   { href: "/bar", label: "Wine & bar" },
+  { href: "/flowers", label: "Flowers" },
   { href: "/combos", label: "Combos" },
   { href: "/offers", label: "Offers" },
 ];

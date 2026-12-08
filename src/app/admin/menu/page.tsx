@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import AdminShell from "@/components/AdminShell";
 import ConfirmDialog from "@/components/admin/ConfirmDialog";
 import MenuGalleryField from "@/components/admin/MenuGalleryField";
+import CatalogPagination from "@/components/CatalogPagination";
 import {
   AdminAlert,
   AdminCard,
@@ -23,7 +24,9 @@ import {
   type MenuItem,
   type ProductDetails,
 } from "@/data/menu";
+import { usePagedItems } from "@/hooks/usePagedItems";
 import { api, resolveMediaUrl } from "@/lib/api";
+import { ADMIN_PAGE_SIZE } from "@/lib/pagination";
 
 type Item = {
   id: string;
@@ -126,7 +129,7 @@ function suggestedSizePrices(basePrice: number) {
   };
 }
 
-const PIZZA_CATEGORIES = new Set(["classic", "cheese", "veggie", "meat"]);
+const PIZZA_CATEGORIES = new Set(["classic", "cheese", "veggie", "meat", "special"]);
 
 function toForm(item?: Item | null): FormState {
   if (!item) return { ...EMPTY_FORM };
@@ -213,6 +216,12 @@ export default function AdminMenuPage() {
     });
   }, [items, query, cat]);
 
+  const paged = usePagedItems(
+    filtered,
+    ADMIN_PAGE_SIZE,
+    `${cat}|${query.trim().toLowerCase()}`,
+  );
+
   const openCreate = (forced?: string) => {
     setEditingId(null);
     const fromFilter = cat !== "All" && cat !== "Hidden" ? cat : "classic";
@@ -232,7 +241,9 @@ export default function AdminMenuPage() {
           ? "6500"
           : category === "alcohol"
             ? "8000"
-            : "",
+            : category === "flower"
+              ? "30000"
+              : "",
       ...(pizza ? suggested : {}),
     });
     setEditorOpen(true);
@@ -411,7 +422,7 @@ export default function AdminMenuPage() {
       <AdminPageHeader
         eyebrow="Food"
         title="Food menu"
-        subtitle="Pizzas, burgers, sides, and combos. Fruit parts, wine, and soft drinks are controlled on Fruit, wine & drinks."
+        subtitle="Pizzas, including special pizzas, plus burgers, sides, and combos. Fruit, wine, and soft drinks are on their own page."
         actions={
           <>
             <Link
@@ -457,6 +468,13 @@ export default function AdminMenuPage() {
             </button>
             <button
               type="button"
+              onClick={() => openCreate("special")}
+              className="rounded-xl bg-white px-3.5 py-2.5 text-sm font-bold text-pam-ink ring-1 ring-pam-border"
+            >
+              + Add special pizza
+            </button>
+            <button
+              type="button"
               onClick={() => openCreate()}
               className="rounded-xl bg-pam-red px-3.5 py-2.5 text-sm font-bold text-white"
             >
@@ -465,6 +483,12 @@ export default function AdminMenuPage() {
           </>
         }
       />
+
+      <AdminHelpTip title="Special pizzas" dismissKey="menu-special-pizza">
+        Use Add special pizza for pies that are not classic, cheese, veggie, or
+        meat. They show on the Pizzas page under Special, with small, medium,
+        and large sizes like the other pizzas.
+      </AdminHelpTip>
 
       <AdminHelpTip title="Fruit parts and the wine list" dismissKey="menu-extras">
         <strong>Add fruit parts</strong> puts fruit cups, slices, and plates on
@@ -498,7 +522,9 @@ export default function AdminMenuPage() {
               <button
                 key={c}
                 type="button"
-                onClick={() => setCat(c)}
+                onClick={() => {
+                  setCat(c);
+                }}
                 className={`shrink-0 rounded-full px-3 py-2 text-xs font-bold transition ${
                   cat === c
                     ? "bg-pam-red text-white"
@@ -511,19 +537,32 @@ export default function AdminMenuPage() {
             );
           })}
         </div>
-        <input
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search by name…"
-          className="input-field max-w-full rounded-2xl sm:max-w-xs"
-        />
+        <div className="relative w-full sm:max-w-xs">
+          <input
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search by name…"
+            className="input-field w-full rounded-2xl pr-16"
+            aria-label="Search menu items"
+          />
+          {query ? (
+            <button
+              type="button"
+              onClick={() => setQuery("")}
+              className="absolute top-1/2 right-2 -translate-y-1/2 rounded-full px-2.5 py-1 text-xs font-bold text-pam-red"
+            >
+              Clear
+            </button>
+          ) : null}
+        </div>
       </div>
 
       {loading ? (
         <AdminSkeleton rows={4} />
       ) : (
+        <>
         <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3">
-          {filtered.map((item) => (
+          {paged.items.map((item) => (
             <AdminCard
               key={item.id}
               className={`overflow-hidden ${!item.active ? "opacity-75" : ""}`}
@@ -644,6 +683,15 @@ export default function AdminMenuPage() {
             </p>
           )}
         </div>
+        <CatalogPagination
+          page={paged.page}
+          pageCount={paged.pageCount}
+          total={paged.total}
+          start={paged.start}
+          end={paged.end}
+          onChange={paged.setPage}
+        />
+        </>
       )}
 
       {editorOpen && (

@@ -3,7 +3,11 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import mysql from "mysql2/promise";
-import { FRUIT_STARTERS, MENU_CATEGORY_ENUM } from "./data/menuExtras.js";
+import {
+  FLOWER_STARTERS,
+  FRUIT_STARTERS,
+  MENU_CATEGORY_ENUM,
+} from "./data/menuExtras.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -124,18 +128,65 @@ export async function ensureSchema() {
       const catType = String(catCols?.[0]?.Type || "");
       if (
         catType &&
-        (!catType.includes("fruit") || !catType.includes("alcohol"))
+        (!catType.includes("fruit") ||
+          !catType.includes("alcohol") ||
+          !catType.includes("flower") ||
+          !catType.includes("special"))
       ) {
         await connection.query(
           `ALTER TABLE \`${database}\`.menu_items
            MODIFY COLUMN category
            ${MENU_CATEGORY_ENUM}`,
         );
-        console.log("→ Expanded menu_items.category for fruit parts and alcohol");
+        console.log("→ Expanded menu_items.category for fruit, alcohol, flowers, and special pizza");
       }
       await connection.query(
         `UPDATE \`${database}\`.menu_items SET category = 'fruit' WHERE category = 'dessert'`,
       );
+      const [detailCols] = await connection.query(
+        `SHOW COLUMNS FROM \`${database}\`.menu_items LIKE 'details'`,
+      );
+      if (!detailCols.length) {
+        await connection.query(
+          `ALTER TABLE \`${database}\`.menu_items
+           ADD COLUMN details LONGTEXT NULL AFTER category`,
+        );
+        console.log("→ Added menu_items.details");
+      }
+      let addedFlowers = 0;
+      for (const item of FLOWER_STARTERS) {
+        const [existing] = await connection.query(
+          `SELECT id FROM \`${database}\`.menu_items WHERE id = ?`,
+          [item.id],
+        );
+        if (existing?.length) continue;
+        await connection.query(
+          `INSERT INTO \`${database}\`.menu_items
+           (id, name, description, price, image, rating, reviews, badge, category, details, active)
+           VALUES (?, ?, ?, ?, ?, 4.9, 0, ?, 'flower', ?, 1)`,
+          [
+            item.id,
+            item.name,
+            item.description,
+            item.price,
+            item.image,
+            item.badge,
+            JSON.stringify({ sizes: { enabled: false } }),
+          ],
+        );
+        await connection.query(
+          `INSERT INTO \`${database}\`.menu_images (item_id, image_url, sort_order)
+           SELECT ?, ?, 0
+           WHERE NOT EXISTS (
+             SELECT 1 FROM \`${database}\`.menu_images WHERE item_id = ?
+           )`,
+          [item.id, item.image, item.id],
+        );
+        addedFlowers += 1;
+      }
+      if (addedFlowers) {
+        console.log(`→ Added ${addedFlowers} starter flower${addedFlowers === 1 ? "" : "s"}`);
+      }
       for (const item of FRUIT_STARTERS) {
         const [updated] = await connection.query(
           `UPDATE \`${database}\`.menu_items
@@ -160,21 +211,6 @@ export async function ensureSchema() {
       }
     } catch (err) {
       console.error("Menu category migration skipped:", err.message);
-    }
-
-    try {
-      const [detailCols] = await connection.query(
-        `SHOW COLUMNS FROM \`${database}\`.menu_items LIKE 'details'`,
-      );
-      if (!detailCols.length) {
-        await connection.query(
-          `ALTER TABLE \`${database}\`.menu_items
-           ADD COLUMN details LONGTEXT NULL AFTER category`,
-        );
-        console.log("→ Added menu_items.details");
-      }
-    } catch (err) {
-      console.error("Menu details migration skipped:", err.message);
     }
 
     await connection.query(`

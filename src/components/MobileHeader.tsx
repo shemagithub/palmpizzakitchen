@@ -1,16 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import BrandLogo from "@/components/BrandLogo";
-import ProfileMenu from "@/components/ProfileMenu";
+import MenuSearchBar from "@/components/MenuSearchBar";
 import {
   BagIcon,
   CloseIcon,
   MenuIcon,
   SearchIcon,
-  SlidersIcon,
   UserIcon,
 } from "@/components/icons";
 import { useSiteSettings } from "@/components/SiteSettingsProvider";
@@ -26,6 +25,7 @@ const ORDER_LINKS = [
   { label: "Fruit", href: "/fruit" },
   { label: "Drinks", href: "/drinks" },
   { label: "Wine & bar", href: "/bar" },
+  { label: "Flowers", href: "/flowers" },
   { label: "Combos", href: "/combos" },
   { label: "Offers", href: "/offers" },
   { label: "Cart", href: "/cart" },
@@ -39,37 +39,52 @@ const INFO_LINKS = [
 
 export default function MobileHeader() {
   const router = useRouter();
-  const [open, setOpen] = useState(false);
-  const [query, setQuery] = useState("");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const searchCardRef = useRef<HTMLDivElement>(null);
   const { settings } = useSiteSettings();
   const cartCount = useCartCount();
   const { user, isLoggedIn } = useAuthUser();
 
   useEffect(() => {
-    if (!open) return;
+    if (!menuOpen && !searchOpen) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = prev;
     };
-  }, [open]);
+  }, [menuOpen, searchOpen]);
 
-  const runSearch = (e?: FormEvent) => {
-    e?.preventDefault();
-    const q = query.trim();
-    router.push(q ? `/pizzas?q=${encodeURIComponent(q)}` : "/pizzas");
-    setOpen(false);
-  };
+  useEffect(() => {
+    if (!searchOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSearchOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    const t = window.setTimeout(() => {
+      const input = searchCardRef.current?.querySelector<HTMLInputElement>(
+        'input[type="search"]',
+      );
+      input?.focus();
+    }, 60);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      window.clearTimeout(t);
+    };
+  }, [searchOpen]);
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-[#f7f4ef]/95 px-4 pb-2.5 pt-2.5 backdrop-blur-md md:hidden">
-        <div className="mb-2 flex items-center gap-2">
+      <header className="sticky top-0 z-40 bg-[#f7f4ef]/95 px-4 py-2.5 backdrop-blur-md md:hidden">
+        <div className="flex items-center gap-2">
           <button
             type="button"
             aria-label="Open menu"
-            aria-expanded={open}
-            onClick={() => setOpen(true)}
+            aria-expanded={menuOpen}
+            onClick={() => {
+              setSearchOpen(false);
+              setMenuOpen(true);
+            }}
             className="soft-card flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-pam-ink"
           >
             <MenuIcon className="h-5 w-5" />
@@ -87,7 +102,18 @@ export default function MobileHeader() {
           </Link>
 
           <div className="flex shrink-0 items-center gap-1.5">
-            <ProfileMenu variant="mobile" />
+            <button
+              type="button"
+              aria-label="Search menu"
+              aria-expanded={searchOpen}
+              onClick={() => {
+                setMenuOpen(false);
+                setSearchOpen(true);
+              }}
+              className="soft-card flex h-11 w-11 items-center justify-center rounded-2xl text-pam-ink"
+            >
+              <SearchIcon className="h-5 w-5" />
+            </button>
             <Link
               href="/cart"
               aria-label={cartCount > 0 ? `Cart, ${cartCount} items` : "Cart"}
@@ -102,36 +128,67 @@ export default function MobileHeader() {
             </Link>
           </div>
         </div>
-
-        <form onSubmit={runSearch} className="flex items-center gap-2">
-          <label className="soft-card flex flex-1 items-center gap-2 rounded-full px-4 py-2.5">
-            <SearchIcon className="h-4 w-4 shrink-0 text-pam-muted" />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search your favorite pizza..."
-              className="w-full bg-transparent text-sm text-pam-ink outline-none placeholder:text-pam-muted"
-            />
-          </label>
-          <button
-            type="submit"
-            aria-label="Search menu"
-            className="soft-card flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-pam-ink"
-          >
-            <SlidersIcon className="h-5 w-5" />
-          </button>
-        </form>
       </header>
 
+      {/* Search card — only after tapping the search icon */}
+      {searchOpen && (
+        <div
+          className="fixed inset-0 z-[95] md:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Search the menu"
+        >
+          <button
+            type="button"
+            aria-label="Close search"
+            className="absolute inset-0 bg-pam-black/45 backdrop-blur-[2px]"
+            onClick={() => setSearchOpen(false)}
+          />
+          <div
+            ref={searchCardRef}
+            className="absolute inset-x-3 top-[max(0.75rem,env(safe-area-inset-top))] animate-fade-up rounded-3xl bg-white p-4 shadow-2xl ring-1 ring-pam-border sm:inset-x-5"
+          >
+            <div className="mb-3 flex items-center justify-between gap-3">
+              <div>
+                <p className="text-[11px] font-bold tracking-[0.16em] text-pam-red uppercase">
+                  Search
+                </p>
+                <p className="font-[family-name:var(--font-oswald)] text-xl text-pam-ink">
+                  Find food & flowers
+                </p>
+              </div>
+              <button
+                type="button"
+                aria-label="Close search"
+                onClick={() => setSearchOpen(false)}
+                className="flex h-10 w-10 items-center justify-center rounded-2xl bg-pam-sand text-pam-ink"
+              >
+                <CloseIcon className="h-5 w-5" />
+              </button>
+            </div>
+            <MenuSearchBar
+              mode="global"
+              showSubmit
+              submitLabel="Search"
+              placeholder="Pizza, flowers, drinks, wine…"
+              className="w-full"
+              onSubmitDone={() => setSearchOpen(false)}
+            />
+            <p className="mt-3 text-xs text-pam-muted">
+              Tip: try “rose”, “pepperoni”, or “wine”.
+            </p>
+          </div>
+        </div>
+      )}
+
       {/* Full-screen menu popup - above bottom nav */}
-      {open && (
+      {menuOpen && (
         <div className="fixed inset-0 z-[100] md:hidden" role="dialog" aria-modal="true">
           <button
             type="button"
             aria-label="Close menu backdrop"
             className="absolute inset-0 bg-pam-black/50 backdrop-blur-[2px]"
-            onClick={() => setOpen(false)}
+            onClick={() => setMenuOpen(false)}
           />
 
           <div className="absolute inset-y-0 left-0 flex w-[min(86vw,320px)] flex-col bg-white shadow-2xl animate-fade-up">
@@ -145,7 +202,7 @@ export default function MobileHeader() {
               <button
                 type="button"
                 aria-label="Close menu"
-                onClick={() => setOpen(false)}
+                onClick={() => setMenuOpen(false)}
                 className="flex h-10 w-10 items-center justify-center rounded-2xl bg-pam-sand text-pam-ink"
               >
                 <CloseIcon className="h-5 w-5" />
@@ -185,7 +242,7 @@ export default function MobileHeader() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  onClick={() => setOpen(false)}
+                  onClick={() => setMenuOpen(false)}
                   className="block rounded-2xl px-4 py-3 text-base font-semibold text-pam-ink transition hover:bg-pam-sand active:bg-pam-sand"
                 >
                   {item.label}
@@ -198,7 +255,7 @@ export default function MobileHeader() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  onClick={() => setOpen(false)}
+                  onClick={() => setMenuOpen(false)}
                   className="block rounded-2xl px-4 py-3 text-base font-semibold text-pam-ink transition hover:bg-pam-sand active:bg-pam-sand"
                 >
                   {item.label}
@@ -207,7 +264,7 @@ export default function MobileHeader() {
               {user?.role === "admin" && (
                 <Link
                   href="/admin"
-                  onClick={() => setOpen(false)}
+                  onClick={() => setMenuOpen(false)}
                   className="block rounded-2xl px-4 py-3.5 text-base font-semibold text-pam-red transition hover:bg-pam-sand active:bg-pam-sand"
                 >
                   Shop manager
@@ -233,14 +290,14 @@ export default function MobileHeader() {
                   </div>
                   <Link
                     href="/account"
-                    onClick={() => setOpen(false)}
+                    onClick={() => setMenuOpen(false)}
                     className="block rounded-2xl px-4 py-3 text-sm font-semibold text-pam-ink hover:bg-pam-sand"
                   >
                     Profile
                   </Link>
                   <Link
                     href="/orders"
-                    onClick={() => setOpen(false)}
+                    onClick={() => setMenuOpen(false)}
                     className="block rounded-2xl px-4 py-3 text-sm font-semibold text-pam-ink hover:bg-pam-sand"
                   >
                     My orders
@@ -249,7 +306,7 @@ export default function MobileHeader() {
                     type="button"
                     onClick={() => {
                       clearSession();
-                      setOpen(false);
+                      setMenuOpen(false);
                       router.push("/account");
                     }}
                     className="w-full rounded-2xl px-4 py-3 text-left text-sm font-semibold text-pam-red hover:bg-pam-red/8"
@@ -260,7 +317,7 @@ export default function MobileHeader() {
               ) : (
                 <Link
                   href="/account"
-                  onClick={() => setOpen(false)}
+                  onClick={() => setMenuOpen(false)}
                   className="flex items-center justify-center gap-2 rounded-full bg-pam-red py-3.5 text-sm font-bold text-white"
                 >
                   <UserIcon className="h-4 w-4" />

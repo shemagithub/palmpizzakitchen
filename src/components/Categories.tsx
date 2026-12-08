@@ -25,8 +25,8 @@ export default function Categories() {
       <section className="border-y border-pam-border bg-pam-warm py-10 sm:py-14">
         <div className="mx-auto max-w-[1100px] px-3 sm:px-5 md:px-8">
           <div className="mb-6 h-8 w-48 animate-pulse rounded bg-pam-sand" />
-          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-            {Array.from({ length: 4 }).map((_, i) => (
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
+            {Array.from({ length: 5 }).map((_, i) => (
               <div
                 key={i}
                 className="aspect-square animate-pulse rounded-lg bg-pam-sand"
@@ -48,12 +48,12 @@ export default function Categories() {
             Browse by style
           </h2>
           <p className="mt-2 text-sm text-pam-muted sm:text-base">
-            Classic, cheesy, veggie, or meat — same menu, sorted by what you
-            feel like.
+            Classic, cheese, veggie, meat, or special. Same menu, sorted by
+            what you feel like.
           </p>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
           {cats.map((cat) => {
             const src = cat.image;
             const nextOk =

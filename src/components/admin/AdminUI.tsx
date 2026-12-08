@@ -206,6 +206,7 @@ export const STOREFRONT_LINKS = [
   { href: "/drinks", label: "Drinks", desc: "Soft drinks & juice" },
   { href: "/fruit", label: "Fruit parts", desc: "Fruit cups, slices, plates" },
   { href: "/bar", label: "Wine & bar", desc: "Wine, champagne, other alcohol" },
+  { href: "/flowers", label: "Flowers", desc: "Bouquets from 10,000 RWF" },
   { href: "/combos", label: "Combos", desc: "Meal deals" },
   { href: "/offers", label: "Offers", desc: "Promo codes" },
   { href: "/admin/about", label: "About page", desc: "Edit About content" },

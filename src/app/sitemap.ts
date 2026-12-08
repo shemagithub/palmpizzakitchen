@@ -14,6 +14,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.9,
     },
     {
+      url: sitePath("/search"),
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.7,
+    },
+    {
       url: sitePath("/combos"),
       lastModified: now,
       changeFrequency: "weekly",
@@ -33,6 +39,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: sitePath("/fruit"),
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: sitePath("/flowers"),
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.8,

@@ -81,11 +81,13 @@ export const ELIGIBLE_CATEGORY_OPTIONS: {
   { id: "cheese", label: "Cheese pizzas", group: "Pizzas" },
   { id: "veggie", label: "Veggie pizzas", group: "Pizzas" },
   { id: "meat", label: "Meat pizzas", group: "Pizzas" },
+  { id: "special", label: "Special pizzas", group: "Pizzas" },
   { id: "burger", label: "Burgers", group: "Burgers" },
   { id: "side", label: "Sides", group: "More" },
   { id: "fruit", label: "Fruit parts", group: "More" },
   { id: "drink", label: "Soft drinks", group: "More" },
   { id: "alcohol", label: "Wine & alcohol", group: "More" },
+  { id: "flower", label: "Flowers", group: "More" },
   { id: "combo", label: "Combos", group: "More" },
 ];
 
@@ -212,9 +214,9 @@ export const DEAL_TEMPLATES: DealTemplate[] = [
     title: "Pizza BOGO",
     dealLabel: "Buy 1 · Get 1 Free",
     description:
-      "Choose the pizza you pay for and pick another pizza free — names come straight from the menu.",
+      "Pay for a Special pizza, then pick a free pizza from classic, cheese, veggie, or meat.",
     terms:
-      "Valid on classic, cheese, veggie & meat pizzas. Free pizza must be same size or cheaper.",
+      "Paid pick must be a Special pizza. Free pizza is from the other pizza categories and must be the same size or cheaper than the Special you pay for.",
     href: "/pizzas",
     code: "BOGOPIZZA",
     image: "/promo-1.jpg",
@@ -286,6 +288,58 @@ export function offerOrderPath(
   return `/offers/order?id=${encodeURIComponent(offer.id)}&code=${encodeURIComponent(offer.code)}`;
 }
 
+export const OTHER_PIZZA_CATEGORY_SLUGS: MenuItem["category"][] = [
+  "classic",
+  "cheese",
+  "veggie",
+  "meat",
+];
+
+export function offerEligibleCategories(
+  offer: Pick<OfferRecord, "eligibleCategories"> | null | undefined,
+) {
+  const cats = (offer?.eligibleCategories || [])
+    .map((c) => String(c || "").trim())
+    .filter(Boolean);
+  if (cats.length) return cats;
+  return [...PIZZA_CATEGORY_SLUGS, "burger"];
+}
+
+/**
+ * Pizza BOGO rule: pay for a Special pizza, free pick from the other pizza
+ * categories (classic / cheese / veggie / meat) that are on the offer.
+ */
+export function isPizzaSpecialBogo(
+  offer: Pick<OfferRecord, "offerType" | "eligibleCategories"> | null | undefined,
+) {
+  if ((offer?.offerType || "general") !== "bogo") return false;
+  const cats = offerEligibleCategories(offer);
+  return (
+    cats.includes("special") &&
+    cats.some((c) =>
+      OTHER_PIZZA_CATEGORY_SLUGS.includes(c as MenuItem["category"]),
+    )
+  );
+}
+
+export function bogoPaidCategories(
+  offer: Pick<OfferRecord, "offerType" | "eligibleCategories">,
+) {
+  if (isPizzaSpecialBogo(offer)) return ["special"];
+  return offerEligibleCategories(offer);
+}
+
+export function bogoFreeCategories(
+  offer: Pick<OfferRecord, "offerType" | "eligibleCategories">,
+) {
+  if (isPizzaSpecialBogo(offer)) {
+    return offerEligibleCategories(offer).filter((c) =>
+      OTHER_PIZZA_CATEGORY_SLUGS.includes(c as MenuItem["category"]),
+    );
+  }
+  return offerEligibleCategories(offer);
+}
+
 export function filterMenuForOffer(
   items: MenuItem[],
   eligibleCategories?: string[],
@@ -299,6 +353,20 @@ export function filterMenuForOffer(
   if (allowed.has("dessert")) allowed.add("fruit");
   if (allowed.has("fruit")) allowed.add("dessert");
   return items.filter((item) => allowed.has(item.category));
+}
+
+export function filterBogoPaidItems(
+  items: MenuItem[],
+  offer: Pick<OfferRecord, "offerType" | "eligibleCategories">,
+) {
+  return filterMenuForOffer(items, bogoPaidCategories(offer));
+}
+
+export function filterBogoFreeItems(
+  items: MenuItem[],
+  offer: Pick<OfferRecord, "offerType" | "eligibleCategories">,
+) {
+  return filterMenuForOffer(items, bogoFreeCategories(offer));
 }
 
 export function offerPromoSizes(

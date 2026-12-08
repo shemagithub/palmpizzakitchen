@@ -65,6 +65,13 @@ body {
   color: #fff;
 }
 
+/* Prefer our custom clear control over the browser’s search × */
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
 @keyframes fade-up {
   from {
     opacity: 0;

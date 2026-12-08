@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import AdminShell from "@/components/AdminShell";
+import CatalogPagination from "@/components/CatalogPagination";
 import CustomerDetailModal from "@/components/admin/CustomerDetailModal";
 import OrderDetailModal from "@/components/admin/OrderDetailModal";
 import {
@@ -13,7 +14,9 @@ import {
   AdminSkeleton,
 } from "@/components/admin/AdminUI";
 import { formatPrice } from "@/data/menu";
+import { usePagedItems } from "@/hooks/usePagedItems";
 import { api } from "@/lib/api";
+import { ADMIN_PAGE_SIZE } from "@/lib/pagination";
 
 type Customer = {
   id: string;
@@ -74,17 +77,25 @@ export default function AdminCustomersPage() {
     void load();
   }, [load]);
 
-  const filtered = customers.filter((c) => {
-    if (sourceFilter === "account" && c.source === "checkout") return false;
-    if (sourceFilter === "checkout" && c.source !== "checkout") return false;
-    const q = query.trim().toLowerCase();
-    if (!q) return true;
-    return (
-      c.name.toLowerCase().includes(q) ||
-      c.email.toLowerCase().includes(q) ||
-      (c.phone || "").toLowerCase().includes(q)
-    );
-  });
+  const filtered = useMemo(() => {
+    return customers.filter((c) => {
+      if (sourceFilter === "account" && c.source === "checkout") return false;
+      if (sourceFilter === "checkout" && c.source !== "checkout") return false;
+      const q = query.trim().toLowerCase();
+      if (!q) return true;
+      return (
+        c.name.toLowerCase().includes(q) ||
+        c.email.toLowerCase().includes(q) ||
+        (c.phone || "").toLowerCase().includes(q)
+      );
+    });
+  }, [customers, sourceFilter, query]);
+
+  const paged = usePagedItems(
+    filtered,
+    ADMIN_PAGE_SIZE,
+    `${sourceFilter}|${query.trim().toLowerCase()}`,
+  );
 
   const deleteCustomer = async (customer: Customer) => {
     const isCheckout = customer.source === "checkout";
@@ -145,12 +156,24 @@ export default function AdminCustomersPage() {
       {notice && <AdminAlert tone="ok">{notice}</AdminAlert>}
 
       <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <input
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search name, email, or phone…"
-          className="input-field max-w-full rounded-2xl sm:max-w-sm"
-        />
+        <div className="relative w-full sm:max-w-sm">
+          <input
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search name, email, or phone…"
+            className="input-field w-full rounded-2xl pr-16"
+            aria-label="Search customers"
+          />
+          {query ? (
+            <button
+              type="button"
+              onClick={() => setQuery("")}
+              className="absolute top-1/2 right-2 -translate-y-1/2 rounded-full px-2.5 py-1 text-xs font-bold text-pam-red"
+            >
+              Clear
+            </button>
+          ) : null}
+        </div>
         <div className="flex flex-wrap gap-2">
           {(
             [
@@ -190,7 +213,7 @@ export default function AdminCustomersPage() {
           </div>
         ) : (
           <div className="divide-y divide-pam-border">
-            {filtered.map((customer) => (
+            {paged.items.map((customer) => (
               <div
                 key={customer.id}
                 className="grid w-full gap-1.5 px-4 py-4 sm:px-5 md:grid-cols-[1.15fr_1.1fr_0.5fr_0.6fr_0.6fr_1.15fr] md:items-center"
@@ -274,6 +297,16 @@ export default function AdminCustomersPage() {
           </div>
         )}
       </AdminCard>
+      {!loading && (
+        <CatalogPagination
+          page={paged.page}
+          pageCount={paged.pageCount}
+          total={paged.total}
+          start={paged.start}
+          end={paged.end}
+          onChange={paged.setPage}
+        />
+      )}
 
       <CustomerDetailModal
         customerId={selectedCustomerId}

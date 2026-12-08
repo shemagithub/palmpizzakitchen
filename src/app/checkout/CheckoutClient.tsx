@@ -724,7 +724,7 @@ export default function CheckoutClient() {
                     onClick={() => setStep("extras")}
                     className="text-sm font-bold text-pam-red"
                   >
-                    Add fruit, wine, or drink
+                    Add fruit, wine, a drink, or flowers
                   </button>
                 </div>
 

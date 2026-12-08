@@ -1,5 +1,5 @@
 /** Fruit parts and bar items. `dessert` stays in the enum so older rows can be moved. */
-export const MENU_CATEGORY_ENUM = `ENUM('classic','cheese','veggie','meat','side','combo','drink','burger','dessert','fruit','alcohol') NOT NULL`;
+export const MENU_CATEGORY_ENUM = `ENUM('classic','cheese','veggie','meat','special','side','combo','drink','burger','dessert','fruit','alcohol','flower') NOT NULL`;
 
 export const FRUIT_STARTERS = [
   {
@@ -161,5 +161,448 @@ export const MENU_EXTRAS = [
     badge: null,
     category: "alcohol",
     details: { alcoholKind: "spirit" },
+  },
+  {
+    id: "red-rose-bouquet",
+    name: "Red Rose Bouquet",
+    description:
+      "A round bouquet of red roses and baby's breath, wrapped in red paper with a butterfly.",
+    price: 30000,
+    image: "/rose-bouquet.jpg",
+    rating: 4.9,
+    reviews: 0,
+    badge: "30,000 RWF",
+    category: "flower",
+    details: { sizes: { enabled: false } },
+  },
+  {
+    id: "pink-yellow-rose-bouquet",
+    name: "Pink and Yellow Rose Bouquet",
+    description:
+      "A large bouquet of pink roses and yellow roses, set on palm leaves.",
+    price: 20000,
+    image: "/pink-yellow-roses.png",
+    rating: 4.9,
+    reviews: 0,
+    badge: "20,000 RWF",
+    category: "flower",
+    details: { sizes: { enabled: false } },
+  },
+  {
+    id: "red-pink-rose-bouquet",
+    name: "Red and Pink Rose Bouquet",
+    description:
+      "A large round bouquet of red and pink roses with baby's breath, wrapped in white paper.",
+    price: 40000,
+    image: "/red-pink-roses.jpg",
+    rating: 4.9,
+    reviews: 0,
+    badge: "40,000 RWF",
+    category: "flower",
+    details: { sizes: { enabled: false } },
+  },
+  {
+    id: "mixed-rose-bouquet",
+    name: "Mixed Rose Bouquet",
+    description:
+      "Red, pink, and peach roses with baby's breath and eucalyptus, wrapped in white paper.",
+    price: 12000,
+    image: "/mixed-roses.png",
+    rating: 4.9,
+    reviews: 0,
+    badge: "12,000 RWF",
+    category: "flower",
+    details: { sizes: { enabled: false } },
+  },
+  {
+    id: "pink-red-rose-bouquet",
+    name: "Pink and Red Rose Bouquet",
+    description:
+      "A round bouquet of pink and red roses with baby's breath, wrapped in pink paper.",
+    price: 30000,
+    image: "/pink-red-roses.jpg",
+    rating: 4.9,
+    reviews: 0,
+    badge: "30,000 RWF",
+    category: "flower",
+    details: { sizes: { enabled: false } },
+  },
+  {
+    id: "red-white-rose-bouquet",
+    name: "Red and White Rose Bouquet",
+    description:
+      "A round bouquet of red and white roses with baby's breath, wrapped in white paper.",
+    price: 30000,
+    image: "/red-white-roses.jpg",
+    rating: 4.9,
+    reviews: 0,
+    badge: "30,000 RWF",
+    category: "flower",
+    details: { sizes: { enabled: false } },
+  },
+  {
+    id: "yellow-white-bouquet",
+    name: "Yellow and White Bouquet",
+    description:
+      "Yellow roses and white chrysanthemums with baby's breath and eucalyptus, wrapped in white paper.",
+    price: 50000,
+    image: "/yellow-white-bouquet.jpg",
+    rating: 4.9,
+    reviews: 0,
+    badge: "50,000 RWF",
+    category: "flower",
+    details: { sizes: { enabled: false } },
+  },
+  {
+    id: "large-red-rose-bouquet",
+    name: "Large Red Rose Bouquet",
+    description:
+      "A large bouquet of red roses and baby's breath, wrapped in white paper with a black ribbon.",
+    price: 30000,
+    image: "/large-red-roses.jpg",
+    rating: 4.9,
+    reviews: 0,
+    badge: "30,000 RWF",
+    category: "flower",
+    details: { sizes: { enabled: false } },
+  },
+  {
+    id: "birthday-rose-gift-set",
+    name: "Birthday Rose Gift Set",
+    description:
+      "A red rose bouquet with butterflies, a non-alcoholic pink sparkling drink, and a small celebration cake.",
+    price: 25000,
+    image: "/birthday-rose-gift.jpg",
+    rating: 4.9,
+    reviews: 0,
+    badge: "25,000 RWF",
+    category: "flower",
+    details: { sizes: { enabled: false } },
+  },
+  {
+    id: "white-rose-bouquet",
+    name: "White Rose Bouquet",
+    description:
+      "A round bouquet of white roses and baby's breath with two butterflies, wrapped in white paper.",
+    price: 10000,
+    image: "/white-roses.jpg",
+    rating: 4.9,
+    reviews: 0,
+    badge: "10,000 RWF",
+    category: "flower",
+    details: { sizes: { enabled: false } },
+  },
+  {
+    id: "red-rose-heart-bouquet",
+    name: "Red Rose Heart Bouquet",
+    description:
+      "A heart-shaped bouquet of red roses and baby's breath with butterflies, wrapped in white paper.",
+    price: 30000,
+    image: "/red-rose-heart.jpg",
+    rating: 4.9,
+    reviews: 0,
+    badge: "30,000 RWF",
+    category: "flower",
+    details: { sizes: { enabled: false } },
+  },
+  {
+    id: "rose-chrysanthemum-bouquet",
+    name: "Rose and Chrysanthemum Bouquet",
+    description:
+      "Pink and red roses with yellow and white chrysanthemums, wrapped in pink paper with a ribbon and greeting card.",
+    price: 30000,
+    image: "/rose-chrysanthemum.jpg",
+    rating: 4.9,
+    reviews: 0,
+    badge: "30,000 RWF",
+    category: "flower",
+    details: { sizes: { enabled: false } },
+  },
+  {
+    id: "round-red-rose-bouquet",
+    name: "Round Red Rose Bouquet",
+    description:
+      "A round bouquet of red roses and baby's breath, wrapped in pink paper.",
+    price: 30000,
+    image: "/round-red-roses.jpg",
+    rating: 4.9,
+    reviews: 0,
+    badge: "30,000 RWF",
+    category: "flower",
+    details: { sizes: { enabled: false } },
+  },
+  {
+    id: "yellow-rose-bouquet",
+    name: "Yellow Rose Bouquet",
+    description:
+      "A hand-tied bouquet of yellow roses with eucalyptus and baby's breath.",
+    price: 30000,
+    image: "/yellow-roses.jpg",
+    rating: 4.9,
+    reviews: 0,
+    badge: "30,000 RWF",
+    category: "flower",
+    details: { sizes: { enabled: false } },
+  },
+  {
+    id: "white-eucalyptus-bouquet",
+    name: "White Rose and Eucalyptus Bouquet",
+    description:
+      "A hand-tied bouquet of white roses with eucalyptus and baby's breath.",
+    price: 30000,
+    image: "/white-eucalyptus.jpg",
+    rating: 4.9,
+    reviews: 0,
+    badge: "30,000 RWF",
+    category: "flower",
+    details: { sizes: { enabled: false } },
+  },
+  {
+    id: "baby-girl-rose-bouquet",
+    name: "Baby Girl Rose Bouquet",
+    description:
+      "Pink roses and baby's breath with pink balloons and a clear welcome balloon, set in a white box.",
+    price: 20000,
+    image: "/baby-girl-roses.jpg",
+    rating: 4.9,
+    reviews: 0,
+    badge: "20,000 RWF",
+    category: "flower",
+    details: { sizes: { enabled: false } },
+  },
+  {
+    id: "baby-boy-rose-bouquet",
+    name: "Baby Boy Rose Bouquet",
+    description:
+      "White roses and blue baby's breath with blue balloons and a clear welcome balloon, set in a white box.",
+    price: 20000,
+    image: "/baby-boy-roses.jpg",
+    rating: 4.9,
+    reviews: 0,
+    badge: "20,000 RWF",
+    category: "flower",
+    details: { sizes: { enabled: false } },
+  },
+  {
+    id: "white-rose-bouquet-a",
+    name: "Bouquet A",
+    description:
+      "A hand-tied bouquet of white roses and baby's breath.",
+    price: 30000,
+    image: "/white-rose-bouquet-a.jpg",
+    rating: 4.9,
+    reviews: 0,
+    badge: "30,000 RWF",
+    category: "flower",
+    details: { sizes: { enabled: false } },
+  },
+  {
+    id: "red-rose-bud-bouquet",
+    name: "Red Rose Bud Bouquet",
+    description:
+      "Red rose buds with baby's breath and pearl pins, wrapped in black paper with a red ribbon.",
+    price: 20000,
+    image: "/red-rose-buds.jpg",
+    rating: 4.9,
+    reviews: 0,
+    badge: "20,000 RWF",
+    category: "flower",
+    details: { sizes: { enabled: false } },
+  },
+  {
+    id: "grand-red-rose-bouquet",
+    name: "Grand Red Rose Bouquet",
+    description:
+      "A large round bouquet of red roses and baby's breath with a gold butterfly, wrapped in white paper.",
+    price: 70000,
+    image: "/grand-red-roses.jpg",
+    rating: 4.9,
+    reviews: 0,
+    badge: "70,000 RWF",
+    category: "flower",
+    details: { sizes: { enabled: false } },
+  },
+];
+
+export const FLOWER_STARTERS = [
+  {
+    id: "red-rose-bouquet",
+    name: "Red Rose Bouquet",
+    description:
+      "A round bouquet of red roses and baby's breath, wrapped in red paper with a butterfly.",
+    price: 30000,
+    image: "/rose-bouquet.jpg",
+    badge: null,
+  },
+  {
+    id: "pink-yellow-rose-bouquet",
+    name: "Pink and Yellow Rose Bouquet",
+    description:
+      "A large bouquet of pink roses and yellow roses, set on palm leaves.",
+    price: 20000,
+    image: "/pink-yellow-roses.png",
+    badge: null,
+  },
+  {
+    id: "red-pink-rose-bouquet",
+    name: "Red and Pink Rose Bouquet",
+    description:
+      "A large round bouquet of red and pink roses with baby's breath, wrapped in white paper.",
+    price: 40000,
+    image: "/red-pink-roses.jpg",
+    badge: null,
+  },
+  {
+    id: "mixed-rose-bouquet",
+    name: "Mixed Rose Bouquet",
+    description:
+      "Red, pink, and peach roses with baby's breath and eucalyptus, wrapped in white paper.",
+    price: 12000,
+    image: "/mixed-roses.png",
+    badge: null,
+  },
+  {
+    id: "pink-red-rose-bouquet",
+    name: "Pink and Red Rose Bouquet",
+    description:
+      "A round bouquet of pink and red roses with baby's breath, wrapped in pink paper.",
+    price: 30000,
+    image: "/pink-red-roses.jpg",
+    badge: null,
+  },
+  {
+    id: "red-white-rose-bouquet",
+    name: "Red and White Rose Bouquet",
+    description:
+      "A round bouquet of red and white roses with baby's breath, wrapped in white paper.",
+    price: 30000,
+    image: "/red-white-roses.jpg",
+    badge: null,
+  },
+  {
+    id: "yellow-white-bouquet",
+    name: "Yellow and White Bouquet",
+    description:
+      "Yellow roses and white chrysanthemums with baby's breath and eucalyptus, wrapped in white paper.",
+    price: 50000,
+    image: "/yellow-white-bouquet.jpg",
+    badge: null,
+  },
+  {
+    id: "large-red-rose-bouquet",
+    name: "Large Red Rose Bouquet",
+    description:
+      "A large bouquet of red roses and baby's breath, wrapped in white paper with a black ribbon.",
+    price: 30000,
+    image: "/large-red-roses.jpg",
+    badge: null,
+  },
+  {
+    id: "birthday-rose-gift-set",
+    name: "Birthday Rose Gift Set",
+    description:
+      "A red rose bouquet with butterflies, a non-alcoholic pink sparkling drink, and a small celebration cake.",
+    price: 25000,
+    image: "/birthday-rose-gift.jpg",
+    badge: null,
+  },
+  {
+    id: "white-rose-bouquet",
+    name: "White Rose Bouquet",
+    description:
+      "A round bouquet of white roses and baby's breath with two butterflies, wrapped in white paper.",
+    price: 10000,
+    image: "/white-roses.jpg",
+    badge: null,
+  },
+  {
+    id: "red-rose-heart-bouquet",
+    name: "Red Rose Heart Bouquet",
+    description:
+      "A heart-shaped bouquet of red roses and baby's breath with butterflies, wrapped in white paper.",
+    price: 30000,
+    image: "/red-rose-heart.jpg",
+    badge: null,
+  },
+  {
+    id: "rose-chrysanthemum-bouquet",
+    name: "Rose and Chrysanthemum Bouquet",
+    description:
+      "Pink and red roses with yellow and white chrysanthemums, wrapped in pink paper with a ribbon and greeting card.",
+    price: 30000,
+    image: "/rose-chrysanthemum.jpg",
+    badge: null,
+  },
+  {
+    id: "round-red-rose-bouquet",
+    name: "Round Red Rose Bouquet",
+    description:
+      "A round bouquet of red roses and baby's breath, wrapped in pink paper.",
+    price: 30000,
+    image: "/round-red-roses.jpg",
+    badge: null,
+  },
+  {
+    id: "yellow-rose-bouquet",
+    name: "Yellow Rose Bouquet",
+    description:
+      "A hand-tied bouquet of yellow roses with eucalyptus and baby's breath.",
+    price: 30000,
+    image: "/yellow-roses.jpg",
+    badge: null,
+  },
+  {
+    id: "white-eucalyptus-bouquet",
+    name: "White Rose and Eucalyptus Bouquet",
+    description:
+      "A hand-tied bouquet of white roses with eucalyptus and baby's breath.",
+    price: 30000,
+    image: "/white-eucalyptus.jpg",
+    badge: null,
+  },
+  {
+    id: "baby-girl-rose-bouquet",
+    name: "Baby Girl Rose Bouquet",
+    description:
+      "Pink roses and baby's breath with pink balloons and a clear welcome balloon, set in a white box.",
+    price: 20000,
+    image: "/baby-girl-roses.jpg",
+    badge: null,
+  },
+  {
+    id: "baby-boy-rose-bouquet",
+    name: "Baby Boy Rose Bouquet",
+    description:
+      "White roses and blue baby's breath with blue balloons and a clear welcome balloon, set in a white box.",
+    price: 20000,
+    image: "/baby-boy-roses.jpg",
+    badge: null,
+  },
+  {
+    id: "white-rose-bouquet-a",
+    name: "Bouquet A",
+    description:
+      "A hand-tied bouquet of white roses and baby's breath.",
+    price: 30000,
+    image: "/white-rose-bouquet-a.jpg",
+    badge: null,
+  },
+  {
+    id: "red-rose-bud-bouquet",
+    name: "Red Rose Bud Bouquet",
+    description:
+      "Red rose buds with baby's breath and pearl pins, wrapped in black paper with a red ribbon.",
+    price: 20000,
+    image: "/red-rose-buds.jpg",
+    badge: null,
+  },
+  {
+    id: "grand-red-rose-bouquet",
+    name: "Grand Red Rose Bouquet",
+    description:
+      "A large round bouquet of red roses and baby's breath with a gold butterfly, wrapped in white paper.",
+    price: 70000,
+    image: "/grand-red-roses.jpg",
+    badge: null,
   },
 ];

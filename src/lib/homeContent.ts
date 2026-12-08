@@ -145,6 +145,12 @@ export const DEFAULT_QUICK_CATEGORIES: QuickCategoryItem[] = [
     image:
       "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=200&q=70",
   },
+  {
+    id: "flower",
+    label: "Flowers",
+    href: "/flowers",
+    image: "/rose-bouquet.jpg",
+  },
 ];
 
 export const DEFAULT_ORDER_CTA: OrderCtaContent = {
@@ -278,7 +284,8 @@ export function withFruitAndWineShortcuts(
   if (!items.length) return items;
   const fruit = DEFAULT_QUICK_CATEGORIES.find((item) => item.id === "fruit");
   const wine = DEFAULT_QUICK_CATEGORIES.find((item) => item.id === "wine");
-  if (!fruit || !wine) return items;
+  const flower = DEFAULT_QUICK_CATEGORIES.find((item) => item.id === "flower");
+  if (!fruit || !wine || !flower) return items;
 
   const hasFruit = items.some(
     (item) =>
@@ -292,9 +299,16 @@ export function withFruitAndWineShortcuts(
       item.href === "/bar" ||
       /wine|champagne|alcohol/i.test(item.label),
   );
+  const hasFlower = items.some(
+    (item) =>
+      item.id === "flower" ||
+      item.href === "/flowers" ||
+      item.label.toLowerCase().includes("flower"),
+  );
   const extras: QuickCategoryItem[] = [];
   if (!hasFruit) extras.push({ ...fruit, label: "Fruit" });
   if (!hasWine) extras.push({ ...wine, label: "Wine" });
+  if (!hasFlower) extras.push({ ...flower, label: "Flowers" });
   if (!extras.length) return items;
 
   const drinksIndex = items.findIndex(

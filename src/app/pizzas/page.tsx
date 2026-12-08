@@ -6,7 +6,7 @@ import { publicPageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = publicPageMeta(
   "Pizzas in Kigali",
-  "Browse classic, cheese, veggie, and meat pizzas from Palm Pizza Kitchen. Order hot pizza delivery in Kigali, Rwanda.",
+  "Browse classic, cheese, veggie, meat, and special pizzas from Palm Pizza Kitchen. Order hot pizza delivery in Kigali, Rwanda.",
   "/pizzas",
   {
     image:
@@ -21,11 +21,11 @@ export default function PizzasPage() {
       <MenuCategoryJsonLd
         title="Pizzas in Kigali"
         path="/pizzas"
-        categories={["classic", "cheese", "veggie", "meat"]}
+        categories={["classic", "cheese", "veggie", "meat", "special"]}
       />
       <PageHero
         title="Pizzas"
-        subtitle="Stone-baked pies made fresh - from classic favorites to meat-loaded specials."
+        subtitle="Stone-baked pies made fresh. Use Special for the pizzas that are not on the usual classic, cheese, veggie, or meat lists."
       />
       <PizzasCatalog />
     </>

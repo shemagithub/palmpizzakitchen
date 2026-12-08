@@ -4,8 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import BrandLogo from "@/components/BrandLogo";
+import MenuSearchBar from "@/components/MenuSearchBar";
 import ProfileMenu from "@/components/ProfileMenu";
-import { BagIcon, CloseIcon, MenuIcon } from "@/components/icons";
+import { BagIcon, CloseIcon, MenuIcon, SearchIcon } from "@/components/icons";
 import { useSiteSettings } from "@/components/SiteSettingsProvider";
 import { useCartCount } from "@/hooks/useCartCount";
 
@@ -17,6 +18,7 @@ const NAV = [
   { label: "Fruit", href: "/fruit" },
   { label: "Drinks", href: "/drinks" },
   { label: "Wine & bar", href: "/bar" },
+  { label: "Flowers", href: "/flowers" },
   { label: "Combos", href: "/combos" },
   { label: "Offers", href: "/offers" },
   { label: "About", href: "/about" },
@@ -27,6 +29,7 @@ const NAV = [
 export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const { settings } = useSiteSettings();
   const cartCount = useCartCount();
 
@@ -35,10 +38,10 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-pam-border/70 bg-pam-surface/85 backdrop-blur-md">
-      <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-6 px-5 py-2.5 md:px-8">
-        <div className="flex items-center gap-3">
+      <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-4 px-5 py-2.5 md:px-8">
+        <div className="flex min-w-0 items-center gap-3">
           <BrandLogo size="md" priority />
-          <div className="hidden lg:block">
+          <div className="hidden min-w-0 xl:block">
             <p className="brand-script text-[1.65rem] text-pam-ink">
               {settings.company_name}
             </p>
@@ -48,7 +51,7 @@ export default function Header() {
           </div>
         </div>
 
-        <nav className="no-scrollbar hidden max-w-[min(46rem,54vw)] items-center gap-1 overflow-x-auto rounded-full bg-pam-sand/70 p-1 shadow-sm lg:flex xl:max-w-none">
+        <nav className="no-scrollbar hidden max-w-[min(38rem,42vw)] items-center gap-1 overflow-x-auto rounded-full bg-pam-sand/70 p-1 shadow-sm lg:flex xl:max-w-[min(46rem,48vw)]">
           {NAV.map((item) => (
             <Link
               key={item.href}
@@ -64,7 +67,20 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
+          <button
+            type="button"
+            aria-label={searchOpen ? "Close search" : "Open search"}
+            aria-expanded={searchOpen}
+            onClick={() => setSearchOpen((v) => !v)}
+            className="hidden h-10 w-10 items-center justify-center rounded-full text-pam-muted transition hover:bg-pam-sand hover:text-pam-ink md:inline-flex"
+          >
+            {searchOpen ? (
+              <CloseIcon className="h-5 w-5" />
+            ) : (
+              <SearchIcon className="h-5 w-5" />
+            )}
+          </button>
           <ProfileMenu variant="header" />
           <Link
             href="/cart"
@@ -100,6 +116,24 @@ export default function Header() {
           </button>
         </div>
       </div>
+
+      {searchOpen && (
+        <div className="hidden border-t border-pam-border bg-pam-sand/50 px-5 py-4 md:block md:px-8">
+          <div className="mx-auto max-w-[1600px]">
+            <p className="mb-2 text-xs font-bold tracking-wide text-pam-muted uppercase">
+              Search the menu
+            </p>
+            <MenuSearchBar
+              mode="global"
+              showSubmit
+              size="md"
+              placeholder="Search pizza, flowers, drinks, wine…"
+              className="w-full"
+              onSubmitDone={() => setSearchOpen(false)}
+            />
+          </div>
+        </div>
+      )}
 
       {open && (
         <div className="border-t border-pam-border bg-pam-sand px-5 py-5 lg:hidden">

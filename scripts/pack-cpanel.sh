@@ -104,7 +104,7 @@ Upload this zip into the website public_html.
 5. Confirm these files are directly inside public_html:
    - index.html
    - .htaccess
-   - fruit/  bar/  drinks/  pizzas/  admin/
+   - pizzas/  flowers/  fruit/  bar/  drinks/  admin/
 6. Open https://palmpizzakitchen.com
 
 This website calls the API at:

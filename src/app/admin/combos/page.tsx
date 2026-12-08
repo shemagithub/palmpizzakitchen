@@ -80,9 +80,11 @@ const SLOT_CATEGORY_OPTIONS: {
   { id: "cheese", label: "Cheese pizza" },
   { id: "veggie", label: "Veggie pizza" },
   { id: "meat", label: "Meat pizza" },
+  { id: "special", label: "Special pizza" },
   { id: "drink", label: "Soft drinks" },
   { id: "fruit", label: "Fruit parts" },
   { id: "alcohol", label: "Wine & alcohol" },
+  { id: "flower", label: "Flowers" },
   { id: "side", label: "Sides" },
   { id: "burger", label: "Burgers" },
 ];

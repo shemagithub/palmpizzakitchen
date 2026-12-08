@@ -9,6 +9,7 @@ const CATEGORIES = new Set([
   "cheese",
   "veggie",
   "meat",
+  "special",
   "side",
   "combo",
   "drink",
@@ -16,6 +17,7 @@ const CATEGORIES = new Set([
   "dessert",
   "fruit",
   "alcohol",
+  "flower",
 ]);
 
 function normalizeCategory(category) {
@@ -74,12 +76,14 @@ const COMBO_SLOT_CATEGORIES = new Set([
   "cheese",
   "veggie",
   "meat",
+  "special",
   "side",
   "drink",
   "burger",
   "dessert",
   "fruit",
   "alcohol",
+  "flower",
 ]);
 
 function parseAlcoholKind(input) {

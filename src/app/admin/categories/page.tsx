@@ -28,6 +28,7 @@ const DESTINATIONS = [
   { href: "/drinks", label: "Drinks" },
   { href: "/fruit", label: "Fruit parts" },
   { href: "/bar", label: "Wine & bar" },
+  { href: "/flowers", label: "Flowers" },
   { href: "/combos", label: "Combos" },
   { href: "/offers", label: "Offers" },
   { href: "/about", label: "About" },

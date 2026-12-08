@@ -41,7 +41,12 @@ const VIBE_COPY: Record<PickVibe, { label: string; hint: string }> = {
   surprise: { label: "Surprise me", hint: "You pick" },
 };
 
-const SKIP_PICK = new Set<MenuItem["category"]>(["drink", "fruit", "alcohol"]);
+const SKIP_PICK = new Set<MenuItem["category"]>([
+  "drink",
+  "fruit",
+  "alcohol",
+  "flower",
+]);
 
 const HUNGER_COPY: Record<PickHunger, { label: string; hint: string }> = {
   light: { label: "Small hunger", hint: "Snack or light meal" },

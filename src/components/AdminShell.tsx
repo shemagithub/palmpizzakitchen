@@ -90,8 +90,8 @@ const FOOD: NavItem[] = [
     short: "Menu",
   },
   {
-    label: "Fruit, wine & drinks",
-    hint: "Checkout add-ons",
+    label: "Fruit, wine & flowers",
+    hint: "Checkout extras",
     href: "/admin/addons",
     Icon: LeafIcon,
     short: "Extras",

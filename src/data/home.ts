@@ -37,9 +37,9 @@ export const HERO_PROMO_TEMPLATES: Omit<HeroSlide, "image">[] = [
     badge: "PIZZA OFFER",
     title: "TWO PIZZAS.",
     accent: "ONE PRICE.",
-    copy: "Feed the table with our pizza BOGO — hot, cheesy, and ready fast.",
-    href: "/pizzas",
-    cta: "See pizzas →",
+    copy: "Pay for a Special pizza, get a classic, cheese, veggie, or meat pizza free.",
+    href: "/offers",
+    cta: "See pizza promo →",
     dealLabel: "Buy 1 · Get 1 Free",
     promoCode: "BOGOPIZZA",
   },
@@ -143,6 +143,11 @@ export const QUICK_CATEGORIES = [
     href: "/bar",
     image:
       "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=200&q=70",
+  },
+  {
+    label: "Flowers",
+    href: "/flowers",
+    image: "/rose-bouquet.jpg",
   },
 ] as const;
 

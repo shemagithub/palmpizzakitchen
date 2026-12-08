@@ -135,8 +135,8 @@ export default function AdminDashboardPage() {
           },
           {
             href: "/admin/addons",
-            title: "Fruit, wine & drinks",
-            desc: "Control the fruit parts, wine, champagne, and soft drinks offered at checkout.",
+            title: "Fruit, wine, drinks & flowers",
+            desc: "Control fruit, wine, soft drinks, and flower bouquets from 10,000 RWF offered at checkout.",
             tone: "red",
           },
           {

@@ -26,6 +26,7 @@ type MenuCtx = {
   burgers: MenuItem[];
   fruit: MenuItem[];
   alcohol: MenuItem[];
+  flowers: MenuItem[];
   loading: boolean;
   error: string;
   refresh: () => Promise<void>;
@@ -42,6 +43,7 @@ const MenuContext = createContext<MenuCtx>({
   burgers: [],
   fruit: [],
   alcohol: [],
+  flowers: [],
   loading: true,
   error: "",
   refresh: async () => {},
@@ -49,7 +51,7 @@ const MenuContext = createContext<MenuCtx>({
   related: () => [],
 });
 
-const PIZZA_CATS = new Set(["classic", "cheese", "veggie", "meat"]);
+const PIZZA_CATS = new Set(["classic", "cheese", "veggie", "meat", "special"]);
 
 function normalize(raw: MenuItem[]): MenuItem[] {
   return raw.map((item) => {
@@ -135,6 +137,7 @@ export default function MenuProvider({ children }: { children: ReactNode }) {
     const burgers = items.filter((i) => i.category === "burger");
     const fruit = items.filter((i) => i.category === "fruit");
     const alcohol = items.filter((i) => i.category === "alcohol");
+    const flowers = items.filter((i) => i.category === "flower");
     return {
       items,
       pizzas,
@@ -144,6 +147,7 @@ export default function MenuProvider({ children }: { children: ReactNode }) {
       burgers,
       fruit,
       alcohol,
+      flowers,
       loading,
       error,
       refresh,

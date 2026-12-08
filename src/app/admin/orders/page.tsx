@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import AdminShell from "@/components/AdminShell";
+import CatalogPagination from "@/components/CatalogPagination";
 import OrderDetailModal from "@/components/admin/OrderDetailModal";
 import {
   AdminAlert,
@@ -12,7 +13,9 @@ import {
 } from "@/components/admin/AdminUI";
 import { statusTone } from "@/data/admin";
 import { formatPrice } from "@/data/menu";
+import { usePagedItems } from "@/hooks/usePagedItems";
 import { api } from "@/lib/api";
+import { ADMIN_PAGE_SIZE } from "@/lib/pagination";
 import {
   googleMapsUrl,
   hasLiveLocation,
@@ -114,6 +117,12 @@ export default function AdminOrdersPage() {
     return () => window.clearTimeout(t);
   }, [load, query]);
 
+  const paged = usePagedItems(
+    orders,
+    ADMIN_PAGE_SIZE,
+    `${filter}|${query.trim().toLowerCase()}`,
+  );
+
   const removeOrder = async (id: string) => {
     const ok = window.confirm(
       `Delete ${id}? This removes the order from the kitchen list and cannot be undone.`,
@@ -207,12 +216,24 @@ export default function AdminOrdersPage() {
             </button>
           ))}
         </div>
-        <input
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search order or customer…"
-          className="input-field max-w-full rounded-2xl sm:max-w-xs"
-        />
+        <div className="relative w-full sm:max-w-xs">
+          <input
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search order or customer…"
+            className="input-field w-full rounded-2xl pr-16"
+            aria-label="Search orders"
+          />
+          {query ? (
+            <button
+              type="button"
+              onClick={() => setQuery("")}
+              className="absolute top-1/2 right-2 -translate-y-1/2 rounded-full px-2.5 py-1 text-xs font-bold text-pam-red"
+            >
+              Clear
+            </button>
+          ) : null}
+        </div>
       </div>
 
       <AdminCard className="overflow-hidden">
@@ -222,7 +243,7 @@ export default function AdminOrdersPage() {
           </div>
         ) : (
           <div className="divide-y divide-pam-border">
-            {orders.map((order) => {
+            {paged.items.map((order) => {
               const pay = paymentBadge(order.paymentStatus);
               const canAdvance =
                 order.paymentStatus === "paid" &&
@@ -373,6 +394,16 @@ export default function AdminOrdersPage() {
           </div>
         )}
       </AdminCard>
+      {!loading && (
+        <CatalogPagination
+          page={paged.page}
+          pageCount={paged.pageCount}
+          total={paged.total}
+          start={paged.start}
+          end={paged.end}
+          onChange={paged.setPage}
+        />
+      )}
 
       <OrderDetailModal
         orderId={selectedId}

@@ -502,7 +502,8 @@ async function seed() {
       item.category === "drink" ||
       item.category === "burger" ||
       item.category === "fruit" ||
-      item.category === "alcohol"
+      item.category === "alcohol" ||
+      item.category === "flower"
         ? [item.image]
         : [
             item.image,

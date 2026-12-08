@@ -17,8 +17,11 @@ import {
   computeBogoUnitPrice,
   computeFixedOfferPrice,
   defaultOfferSize,
+  filterBogoFreeItems,
+  filterBogoPaidItems,
   filterMenuForOffer,
   hasOfferPromoPricing,
+  isPizzaSpecialBogo,
   offerFlatPrice,
   offerPromoUnitPrice,
   offerSizeOptions,
@@ -102,9 +105,18 @@ function ProductPicker({
 
 export default function OfferOrderBuilder({ offer }: Props) {
   const { items, loading } = useMenu();
+  const specialBogo = isPizzaSpecialBogo(offer);
   const eligible = useMemo(
     () => filterMenuForOffer(items, offer.eligibleCategories),
     [items, offer.eligibleCategories],
+  );
+  const paidOptions = useMemo(
+    () => filterBogoPaidItems(items, offer),
+    [items, offer],
+  );
+  const freeOptions = useMemo(
+    () => filterBogoFreeItems(items, offer),
+    [items, offer],
   );
 
   const promoSizeOptions = offerSizeOptions(offer);
@@ -127,8 +139,26 @@ export default function OfferOrderBuilder({ offer }: Props) {
     if (next) setSize(next);
   }, [offer.id, offer.sizePrices]);
 
-  const paidItem = eligible.find((i) => i.id === paidId);
-  const freeItem = eligible.find((i) => i.id === freeId);
+  useEffect(() => {
+    setPaidId("");
+    setFreeId("");
+    setPickedId("");
+  }, [offer.id]);
+
+  useEffect(() => {
+    if (paidId && !paidOptions.some((item) => item.id === paidId)) {
+      setPaidId("");
+    }
+  }, [paidId, paidOptions]);
+
+  useEffect(() => {
+    if (freeId && !freeOptions.some((item) => item.id === freeId)) {
+      setFreeId("");
+    }
+  }, [freeId, freeOptions]);
+
+  const paidItem = paidOptions.find((i) => i.id === paidId);
+  const freeItem = freeOptions.find((i) => i.id === freeId);
   const pickedItem = eligible.find((i) => i.id === pickedId);
 
   const resolvedSize = needsSizePick
@@ -264,17 +294,59 @@ export default function OfferOrderBuilder({ offer }: Props) {
 
       {offer.offerType === "bogo" ? (
         <>
+          {specialBogo ? (
+            <div className="rounded-2xl border border-pam-gold/50 bg-pam-gold-soft/60 px-4 py-3 text-sm text-pam-ink">
+              <p className="font-bold">How this pizza promo works</p>
+              <p className="mt-1 text-pam-muted">
+                <span className="font-semibold text-pam-ink">Step 1</span> —
+                choose a <strong>Special pizza</strong> (you pay the promo
+                price).{" "}
+                <span className="font-semibold text-pam-ink">Step 2</span> —
+                choose your <strong>free pizza</strong> from classic, cheese,
+                veggie, or meat — same size or cheaper than your Special pick.
+              </p>
+            </div>
+          ) : null}
           <ProductPicker
-            label="1 · Choose what you pay for"
-            hint={`Pick a ${offer.eligibleCategories?.includes("burger") ? "burger" : "pizza"} from the menu. ${payHint}`}
-            options={eligible}
+            label={
+              specialBogo
+                ? "1 · Choose your Special pizza (paid)"
+                : "1 · Choose what you pay for"
+            }
+            hint={
+              specialBogo
+                ? `Only Special pizzas are listed here. ${payHint}`
+                : `Pick a ${
+                    offer.eligibleCategories?.includes("burger") &&
+                    !offer.eligibleCategories?.some((c) =>
+                      ["classic", "cheese", "veggie", "meat", "special"].includes(
+                        c,
+                      ),
+                    )
+                      ? "burger"
+                      : "pizza"
+                  } from the menu. ${payHint}`
+            }
+            options={paidOptions}
             value={paidId}
-            onChange={setPaidId}
+            onChange={(id) => {
+              setPaidId(id);
+              setFreeId("");
+              setError("");
+            }}
           />
           <ProductPicker
-            label="2 · Choose your free item"
-            hint="Pick another eligible item — same menu price or cheaper than your paid pick."
-            options={eligible}
+            label={
+              specialBogo
+                ? "2 · Choose your free pizza (other categories)"
+                : "2 · Choose your free item"
+            }
+            hint={
+              specialBogo
+                ? "Pick from classic, cheese, veggie, or meat — not Special. Free pizza must be same menu price or cheaper than your Special pick."
+                : "Pick another eligible item — same menu price or cheaper than your paid pick."
+            }
+            options={freeOptions}
             value={freeId}
             onChange={setFreeId}
             badge="Free"
