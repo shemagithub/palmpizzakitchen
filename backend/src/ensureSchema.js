@@ -314,6 +314,59 @@ export async function ensureSchema() {
       }
     }
 
+    // Pizza BOGO: paid = Special, free = other pizza categories.
+    // Keep existing promo prices; refresh copy + eligible categories.
+    try {
+      const [bogoPizzaOffers] = await connection.query(
+        `SELECT id, eligible_categories
+         FROM \`${database}\`.offers
+         WHERE offer_type = 'bogo'
+           AND (
+             LOWER(code) LIKE '%pizza%'
+             OR LOWER(title) LIKE '%pizza%'
+             OR COALESCE(eligible_categories, '') LIKE '%classic%'
+             OR COALESCE(eligible_categories, '') LIKE '%special%'
+           )
+           AND COALESCE(eligible_categories, '') NOT LIKE '%burger%'`,
+      );
+      for (const row of bogoPizzaOffers || []) {
+        let cats = [];
+        try {
+          const parsed = JSON.parse(row.eligible_categories || "[]");
+          if (Array.isArray(parsed)) cats = parsed.map(String);
+        } catch {
+          cats = [];
+        }
+        const next = [
+          "special",
+          "classic",
+          "cheese",
+          "veggie",
+          "meat",
+        ].filter((c) => c === "special" || cats.includes(c) || !cats.length);
+        await connection.query(
+          `UPDATE \`${database}\`.offers
+           SET eligible_categories = ?,
+               description = ?,
+               terms = ?
+           WHERE id = ?`,
+          [
+            JSON.stringify(next),
+            "Pay for a Special pizza, then pick a free pizza from classic, cheese, veggie, or meat.",
+            "Paid pick must be a Special pizza. Free pizza is from classic, cheese, veggie, or meat and must be the same size or cheaper.",
+            row.id,
+          ],
+        );
+      }
+      if (bogoPizzaOffers?.length) {
+        console.log(
+          `→ Updated ${bogoPizzaOffers.length} pizza BOGO offer(s) for Special paid / other free`,
+        );
+      }
+    } catch (err) {
+      console.error("Pizza BOGO offer migration skipped:", err.message);
+    }
+
     await connection.query(
       `UPDATE \`${database}\`.settings
        SET setting_value = 'info@palmpizzakitchen.com'

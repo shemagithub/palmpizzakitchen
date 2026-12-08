@@ -306,19 +306,21 @@ export function offerEligibleCategories(
 }
 
 /**
- * Pizza BOGO rule: pay for a Special pizza, free pick from the other pizza
- * categories (classic / cheese / veggie / meat) that are on the offer.
+ * Pizza BOGO rule (always):
+ * 1) Pay for a Special pizza
+ * 2) Free pick from classic / cheese / veggie / meat
+ * Burger-only BOGOs are unchanged.
  */
 export function isPizzaSpecialBogo(
   offer: Pick<OfferRecord, "offerType" | "eligibleCategories"> | null | undefined,
 ) {
   if ((offer?.offerType || "general") !== "bogo") return false;
   const cats = offerEligibleCategories(offer);
-  return (
-    cats.includes("special") &&
-    cats.some((c) =>
-      OTHER_PIZZA_CATEGORY_SLUGS.includes(c as MenuItem["category"]),
-    )
+  const burgerOnly =
+    cats.length > 0 && cats.every((c) => c === "burger");
+  if (burgerOnly) return false;
+  return cats.some((c) =>
+    PIZZA_CATEGORY_SLUGS.includes(c as MenuItem["category"]),
   );
 }
 
@@ -333,9 +335,12 @@ export function bogoFreeCategories(
   offer: Pick<OfferRecord, "offerType" | "eligibleCategories">,
 ) {
   if (isPizzaSpecialBogo(offer)) {
-    return offerEligibleCategories(offer).filter((c) =>
+    const fromOffer = offerEligibleCategories(offer).filter((c) =>
       OTHER_PIZZA_CATEGORY_SLUGS.includes(c as MenuItem["category"]),
     );
+    return fromOffer.length
+      ? fromOffer
+      : [...OTHER_PIZZA_CATEGORY_SLUGS];
   }
   return offerEligibleCategories(offer);
 }

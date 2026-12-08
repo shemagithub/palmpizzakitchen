@@ -6,6 +6,7 @@ import ResolvedMenuImage from "@/components/ResolvedMenuImage";
 import { PromoSizePriceRowLight } from "@/components/PromoSizePriceRow";
 import { useMenu } from "@/components/MenuProvider";
 import {
+  categoryLabel,
   formatPrice,
   sizeLabel,
   type MenuItem,
@@ -92,6 +93,9 @@ function ProductPicker({
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-bold text-pam-ink">
                     {item.name}
+                  </span>
+                  <span className="mt-0.5 block truncate text-[11px] font-semibold text-pam-muted">
+                    {categoryLabel(item.category)}
                   </span>
                 </span>
               </button>
@@ -265,11 +269,12 @@ export default function OfferOrderBuilder({ offer }: Props) {
             <h1 className="mt-1 font-[family-name:var(--font-oswald)] text-3xl text-pam-ink">
               {offer.title}
             </h1>
-            {offer.description ? (
-              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-pam-muted">
-                {offer.description}
-              </p>
-            ) : null}
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-pam-muted">
+              {specialBogo
+                ? "Pay for a Special pizza, then pick a free pizza from classic, cheese, veggie, or meat."
+                : offer.description ||
+                  "Choose what you pay for and pick your free item from the menu."}
+            </p>
           </div>
           <p className="rounded-xl bg-pam-sand px-3 py-2 font-mono text-sm font-bold">
             {offer.code}
@@ -285,11 +290,13 @@ export default function OfferOrderBuilder({ offer }: Props) {
           </div>
         ) : null}
 
-        {offer.terms ? (
+        {(specialBogo || offer.terms) && (
           <p className="mt-4 text-xs leading-relaxed text-pam-muted">
-            {offer.terms}
+            {specialBogo
+              ? "Paid pick must be a Special pizza. Free pizza is from the other pizza categories and must be the same size or cheaper than your Special pick."
+              : offer.terms}
           </p>
-        ) : null}
+        )}
       </div>
 
       {offer.offerType === "bogo" ? (

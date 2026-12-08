@@ -7,11 +7,10 @@ const OTHER_PIZZA_CATEGORIES = new Set(["classic", "cheese", "veggie", "meat"]);
 function isPizzaSpecialBogo(offerType, eligibleCategories) {
   if (offerType !== "bogo") return false;
   const cats = Array.isArray(eligibleCategories) ? eligibleCategories : [];
-  const list = cats.length ? cats : [...PIZZA_CATEGORIES, "burger"];
-  return (
-    list.includes("special") &&
-    list.some((c) => OTHER_PIZZA_CATEGORIES.has(String(c)))
-  );
+  const list = cats.length ? cats : [...PIZZA_CATEGORIES];
+  const burgerOnly = list.length > 0 && list.every((c) => String(c) === "burger");
+  if (burgerOnly) return false;
+  return list.some((c) => PIZZA_CATEGORIES.has(String(c)));
 }
 
 function parseOfferSizePrices(raw) {
@@ -174,15 +173,16 @@ export function resolveOfferBundleLine(offer, paidRow, freeRow, bundle) {
   if (!paidRow) {
     return { error: "Paid item not found on the menu." };
   }
-  if (!categoryEligible(paidRow.category, eligible)) {
-    return { error: `${paidRow.name} is not included in this offer.` };
-  }
 
   const pizzaSpecialBogo = isPizzaSpecialBogo(offerType, eligible);
-  if (pizzaSpecialBogo && String(paidRow.category) !== "special") {
-    return {
-      error: "For this promo, the pizza you pay for must be a Special pizza.",
-    };
+  if (pizzaSpecialBogo) {
+    if (String(paidRow.category) !== "special") {
+      return {
+        error: "For this promo, the pizza you pay for must be a Special pizza.",
+      };
+    }
+  } else if (!categoryEligible(paidRow.category, eligible)) {
+    return { error: `${paidRow.name} is not included in this offer.` };
   }
 
   const size = asSize(bundle.size);
@@ -193,9 +193,6 @@ export function resolveOfferBundleLine(offer, paidRow, freeRow, bundle) {
     if (!freeRow) {
       return { error: "Free item not found on the menu." };
     }
-    if (!categoryEligible(freeRow.category, eligible)) {
-      return { error: `${freeRow.name} is not eligible as the free item.` };
-    }
     if (pizzaSpecialBogo) {
       if (!OTHER_PIZZA_CATEGORIES.has(String(freeRow.category))) {
         return {
@@ -203,6 +200,14 @@ export function resolveOfferBundleLine(offer, paidRow, freeRow, bundle) {
             "Free pizza must be from classic, cheese, veggie, or meat — not Special.",
         };
       }
+      // Free pizza must still be an allowed non-special pizza on this offer
+      // when the offer lists specific categories; otherwise any other pizza.
+      const freeCats = eligible.filter((c) => OTHER_PIZZA_CATEGORIES.has(String(c)));
+      if (freeCats.length && !freeCats.includes(String(freeRow.category))) {
+        return { error: `${freeRow.name} is not eligible as the free item.` };
+      }
+    } else if (!categoryEligible(freeRow.category, eligible)) {
+      return { error: `${freeRow.name} is not eligible as the free item.` };
     }
 
     const freePricing = menuItemUnitPrice(freeRow, size);

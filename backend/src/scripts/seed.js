@@ -384,11 +384,11 @@ const OFFERS = [
     code: "BOGOPIZZA",
     status: "Active",
     ends_on: "Ongoing",
-    description:
-      "Choose the pizza you pay for and pick another pizza free.",
     deal_label: "Buy 1 · Get 1 Free",
+    description:
+      "Pay for a Special pizza, then pick a free pizza from classic, cheese, veggie, or meat.",
     terms:
-      "Valid on classic, cheese, veggie & meat pizzas. Free pizza same size or cheaper.",
+      "Paid pick must be a Special pizza. Free pizza is from classic, cheese, veggie, or meat and must be the same size or cheaper.",
     href: "/pizzas",
     image_url: "/promo-1.jpg",
     show_on_home: 1,
@@ -396,6 +396,7 @@ const OFFERS = [
     size_prices: JSON.stringify({ enabled: true, m: 10000, l: 12000 }),
     offer_type: "bogo",
     eligible_categories: JSON.stringify([
+      "special",
       "classic",
       "cheese",
       "veggie",
